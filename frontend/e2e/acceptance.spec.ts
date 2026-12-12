@@ -147,7 +147,10 @@ test("9: revoke Bob while editor open", async ({ browser, request }) => {
   const aliceToken = await alice.evaluate(() => localStorage.getItem("papertrail_token") || "");
   const bobToken = await bob.evaluate(() => localStorage.getItem("papertrail_token") || "");
 
-  const bobRow = alice.locator("li").filter({ hasText: /Bob Editor/i });
+  await alice.getByRole("button", { name: "Share", exact: true }).click();
+  const dialog = alice.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  const bobRow = dialog.locator("li").filter({ hasText: /Bob Editor/i });
   await expect(bobRow).toBeVisible();
   await bobRow.getByRole("button", { name: "Remove" }).click();
   await expect(alice.locator("li").filter({ hasText: /Bob Editor/i })).toHaveCount(0, {

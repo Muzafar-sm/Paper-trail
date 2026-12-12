@@ -63,82 +63,89 @@ Test timeout of 120000ms exceeded.
             - button "Bulleted List" [ref=f1e48]
             - button "Numbered List" [ref=f1e49]
           - textbox [ref=f1e51]:
-            - heading "HEAD-A-1797052568730" [level=2] [ref=f1e52]
-            - heading "HEAD-A-1797052215205" [level=2] [ref=f1e53]
-            - heading "HEAD-A-1797052007951" [level=2] [ref=f1e54]
-            - heading "HEAD-A-1797051922026" [level=2] [ref=f1e55]
-            - heading "HEAD-A-1797051731586" [level=2] [ref=f1e56]
-            - heading "HEAD-A-1797051677405" [level=2] [ref=f1e57]
-            - heading "HEAD-A-1797051643884" [level=1] [ref=f1e58]
-            - heading "Welcome to Papertrail" [level=1] [ref=f1e59]
-            - paragraph [ref=f1e60]: This demo document is owned by Alice. Bob has edit access; Carol has view access.
-            - paragraph [ref=f1e61]: Switch accounts from the top bar to see how sharing works.
-            - paragraph [ref=f1e62]: Alice-ACCEPT-1797051643884
-            - paragraph [ref=f1e63]: Bob-ACCEPT-1797051643884
-            - paragraph [ref=f1e64]: TAIL-B-1797051643884
-            - paragraph [ref=f1e65]: Alice-ACCEPT-1797051677405
-            - paragraph [ref=f1e66]: Bob-ACCEPT-1797051677405
-            - paragraph [ref=f1e67]: TAIL-B-1797051677405
-            - paragraph [ref=f1e68]: PERSIST-FMT-1797051684148
-            - paragraph [ref=f1e69]: Alice-ACCEPT-1797051731586
-            - paragraph [ref=f1e70]: Bob-ACCEPT-1797051731586
-            - paragraph [ref=f1e71]: TAIL-B-1797051731586
-            - heading "PERSIST-FMT-1797051739942" [level=2] [ref=f1e72]
-            - paragraph [ref=f1e73]
-            - paragraph [ref=f1e74]: OFFLINE-ALICE-1797051749576
-            - paragraph [ref=f1e75]: Alice-ACCEPT-1797051922026
-            - paragraph [ref=f1e76]: Bob-ACCEPT-1797051922026
-            - paragraph [ref=f1e77]: TAIL-B-1797051922026
-            - heading "PERSIST-FMT-1797051928833" [level=2] [ref=f1e78]
-            - paragraph [ref=f1e79]
-            - paragraph [ref=f1e80]: OFFLINE-ALICE-1797051938789
-            - paragraph [ref=f1e81]: SHOULD-NOT-SYNC-1797051943343
-            - paragraph [ref=f1e82]: Alice-ACCEPT-1797052007951
-            - paragraph [ref=f1e83]: Bob-ACCEPT-1797052007951
-            - paragraph [ref=f1e84]: TAIL-B-1797052007951
-            - heading "PERSIST-FMT-1797052014645" [level=2] [ref=f1e85]
-            - paragraph [ref=f1e86]
-            - paragraph [ref=f1e87]: OFFLINE-ALICE-1797052024484
-            - paragraph [ref=f1e88]: Alice-ACCEPT-1797052215205
-            - paragraph [ref=f1e89]: Bob-ACCEPT-1797052215205
-            - paragraph [ref=f1e90]: TAIL-B-1797052215205
-            - heading "PERSIST-FMT-1797052221574" [level=2] [ref=f1e91]
-            - paragraph [ref=f1e92]
-            - paragraph [ref=f1e93]: OFFLINE-ALICE-1797052231091
-            - paragraph [ref=f1e94]: Alice-ACCEPT-1797052568730
-            - paragraph [ref=f1e95]: Bob-ACCEPT-1797052568730
-            - paragraph [ref=f1e96]: TAIL-B-1797052568730
-            - heading "PERSIST-FMT-1797052577073" [level=2] [ref=f1e97]
-            - paragraph [ref=f1e98]
-            - paragraph [ref=f1e99]: OFFLINE-ALICE-1797052588186
-      - generic [ref=f1e100]:
-        - complementary [ref=f1e102]:
-          - heading "Sharing" [level=2] [ref=f1e103]
-          - list [ref=f1e104]:
-            - listitem [ref=f1e105]:
-              - generic [ref=f1e106]:
+            - heading "HEAD-A-1797052792782" [level=2] [ref=f1e52]
+            - heading "HEAD-A-1797052568730" [level=2] [ref=f1e53]
+            - heading "HEAD-A-1797052215205" [level=2] [ref=f1e54]
+            - heading "HEAD-A-1797052007951" [level=2] [ref=f1e55]
+            - heading "HEAD-A-1797051922026" [level=2] [ref=f1e56]
+            - heading "HEAD-A-1797051731586" [level=2] [ref=f1e57]
+            - heading "HEAD-A-1797051677405" [level=2] [ref=f1e58]
+            - heading "HEAD-A-1797051643884" [level=1] [ref=f1e59]
+            - heading "Welcome to Papertrail" [level=1] [ref=f1e60]
+            - paragraph [ref=f1e61]: This demo document is owned by Alice. Bob has edit access; Carol has view access.
+            - paragraph [ref=f1e62]: Switch accounts from the top bar to see how sharing works.
+            - paragraph [ref=f1e63]: Alice-ACCEPT-1797051643884
+            - paragraph [ref=f1e64]: Bob-ACCEPT-1797051643884
+            - paragraph [ref=f1e65]: TAIL-B-1797051643884
+            - paragraph [ref=f1e66]: Alice-ACCEPT-1797051677405
+            - paragraph [ref=f1e67]: Bob-ACCEPT-1797051677405
+            - paragraph [ref=f1e68]: TAIL-B-1797051677405
+            - paragraph [ref=f1e69]: PERSIST-FMT-1797051684148
+            - paragraph [ref=f1e70]: Alice-ACCEPT-1797051731586
+            - paragraph [ref=f1e71]: Bob-ACCEPT-1797051731586
+            - paragraph [ref=f1e72]: TAIL-B-1797051731586
+            - heading "PERSIST-FMT-1797051739942" [level=2] [ref=f1e73]
+            - paragraph [ref=f1e74]
+            - paragraph [ref=f1e75]: OFFLINE-ALICE-1797051749576
+            - paragraph [ref=f1e76]: Alice-ACCEPT-1797051922026
+            - paragraph [ref=f1e77]: Bob-ACCEPT-1797051922026
+            - paragraph [ref=f1e78]: TAIL-B-1797051922026
+            - heading "PERSIST-FMT-1797051928833" [level=2] [ref=f1e79]
+            - paragraph [ref=f1e80]
+            - paragraph [ref=f1e81]: OFFLINE-ALICE-1797051938789
+            - paragraph [ref=f1e82]: SHOULD-NOT-SYNC-1797051943343
+            - paragraph [ref=f1e83]: Alice-ACCEPT-1797052007951
+            - paragraph [ref=f1e84]: Bob-ACCEPT-1797052007951
+            - paragraph [ref=f1e85]: TAIL-B-1797052007951
+            - heading "PERSIST-FMT-1797052014645" [level=2] [ref=f1e86]
+            - paragraph [ref=f1e87]
+            - paragraph [ref=f1e88]: OFFLINE-ALICE-1797052024484
+            - paragraph [ref=f1e89]: Alice-ACCEPT-1797052215205
+            - paragraph [ref=f1e90]: Bob-ACCEPT-1797052215205
+            - paragraph [ref=f1e91]: TAIL-B-1797052215205
+            - heading "PERSIST-FMT-1797052221574" [level=2] [ref=f1e92]
+            - paragraph [ref=f1e93]
+            - paragraph [ref=f1e94]: OFFLINE-ALICE-1797052231091
+            - paragraph [ref=f1e95]: Alice-ACCEPT-1797052568730
+            - paragraph [ref=f1e96]: Bob-ACCEPT-1797052568730
+            - paragraph [ref=f1e97]: TAIL-B-1797052568730
+            - heading "PERSIST-FMT-1797052577073" [level=2] [ref=f1e98]
+            - paragraph [ref=f1e99]
+            - paragraph [ref=f1e100]: OFFLINE-ALICE-1797052588186
+            - paragraph [ref=f1e101]: Alice-ACCEPT-1797052792782
+            - paragraph [ref=f1e102]: Bob-ACCEPT-1797052792782
+            - paragraph [ref=f1e103]: TAIL-B-1797052792782
+            - heading "PERSIST-FMT-1797052800501" [level=2] [ref=f1e104]
+            - paragraph [ref=f1e105]
+            - paragraph [ref=f1e106]: OFFLINE-ALICE-1797052810627
+      - generic [ref=f1e107]:
+        - complementary [ref=f1e109]:
+          - heading "Sharing" [level=2] [ref=f1e110]
+          - list [ref=f1e111]:
+            - listitem [ref=f1e112]:
+              - generic [ref=f1e113]:
                 - text: Carol Viewer
-                - generic [ref=f1e107]: (view)
+                - generic [ref=f1e114]: (view)
                 - text: demo
-              - button "Remove" [ref=f1e108]
-          - generic [ref=f1e109]:
-            - generic [ref=f1e110]:
-              - generic [ref=f1e111]: User
-              - combobox "User" [ref=f1e112]:
+              - button "Remove" [ref=f1e115]
+          - generic [ref=f1e116]:
+            - generic [ref=f1e117]:
+              - generic [ref=f1e118]: User
+              - combobox "User" [ref=f1e119]:
                 - option "Bob Editor (demo)" [selected]
                 - option "Broly"
                 - option "Carol Viewer (demo)"
                 - option "Dana Tester"
-            - generic [ref=f1e113]:
-              - generic [ref=f1e114]: Permission
-              - combobox "Permission" [ref=f1e115]:
+            - generic [ref=f1e120]:
+              - generic [ref=f1e121]: Permission
+              - combobox "Permission" [ref=f1e122]:
                 - option "View" [selected]
                 - option "Edit"
-            - button "Share" [ref=f1e116]
-        - complementary [ref=f1e117]:
-          - generic [ref=f1e118]:
-            - heading "Versions" [level=2] [ref=f1e119]
-            - button "Save snapshot" [ref=f1e120]
-          - list [ref=f1e121]:
-            - listitem [ref=f1e122]: No snapshots yet.
+            - button "Share" [ref=f1e123]
+        - complementary [ref=f1e124]:
+          - generic [ref=f1e125]:
+            - heading "Versions" [level=2] [ref=f1e126]
+            - button "Save snapshot" [ref=f1e127]
+          - list [ref=f1e128]:
+            - listitem [ref=f1e129]: No snapshots yet.
 ```

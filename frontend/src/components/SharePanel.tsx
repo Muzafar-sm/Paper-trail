@@ -6,9 +6,10 @@ import type { Permission, Share, User } from "../types";
 interface Props {
   documentId: string;
   ownerId: string;
+  onClose?: () => void;
 }
 
-export function SharePanel({ documentId, ownerId }: Props) {
+export function SharePanel({ documentId, ownerId, onClose }: Props) {
   const { users } = useAuth();
   const [shares, setShares] = useState<Share[]>([]);
   const [targetId, setTargetId] = useState("");
@@ -75,9 +76,23 @@ export function SharePanel({ documentId, ownerId }: Props) {
 
   return (
     <aside className="rounded-lg border border-[var(--line)] bg-white/70 p-4">
-      <h2 className="mb-3 text-sm font-semibold tracking-wide uppercase text-[var(--muted)]">
-        Sharing
-      </h2>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h2
+          id="share-dialog-title"
+          className="text-sm font-semibold tracking-wide uppercase text-[var(--muted)]"
+        >
+          Sharing
+        </h2>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)]"
+          >
+            Close
+          </button>
+        )}
+      </div>
       {error && <p className="mb-2 text-sm text-[var(--danger)]">{error}</p>}
       <ul className="mb-4 space-y-2">
         {shares.length === 0 && (

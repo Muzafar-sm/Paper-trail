@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60 * 24 * 7  # 7 days
     collab_internal_secret: str = "papertrail-collab-internal"
-    collab_admin_url: str = "http://127.0.0.1:1235"
+    collab_admin_url: str = "http://127.0.0.1:1234"
 
     @property
     def cors_origin_list(self) -> list[str]:

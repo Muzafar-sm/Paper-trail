@@ -29,7 +29,7 @@ npm install
 npm run dev
 ```
 
-WebSocket: `ws://127.0.0.1:1234` · Admin health: http://127.0.0.1:1235/health
+WebSocket and admin HTTP share one port: `ws://127.0.0.1:1234` · health: http://127.0.0.1:1234/health
 
 ### 3. Frontend (`:5173`)
 
@@ -75,11 +75,12 @@ Optional demo password: `demo-pass-123` (assessment only).
 | `JWT_SECRET` | backend + collab | Shared JWT signing secret |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | backend | Token lifetime |
 | `COLLAB_INTERNAL_SECRET` | backend + collab | Internal persist/admin auth |
-| `COLLAB_ADMIN_URL` | backend | Collab HTTP base for revoke notify |
+| `COLLAB_ADMIN_URL` | backend | Collab HTTP base for revoke notify (same origin as the WebSocket port) |
 | `API_URL` | collab | FastAPI base URL |
-| `PORT` | collab | Collab listen port (default 1234) |
-| `VITE_API_URL` | frontend | FastAPI URL |
-| `VITE_COLLAB_URL` | frontend | `ws://…` collab URL |
+| `PORT` | collab | Listen port (local 1234; Render assigns `$PORT`) |
+| `COLLAB_ALLOWED_ORIGINS` | collab | Comma-separated browser origins allowed to upgrade to WebSocket |
+| `VITE_API_URL` | frontend | FastAPI URL (build-time) |
+| `VITE_COLLAB_URL` | frontend | Collaboration WebSocket URL (build-time). `ws://` locally, `wss://` in production |
 
 See [`.env.example`](.env.example).
 
@@ -101,12 +102,57 @@ npx playwright install chromium
 npx playwright test
 ```
 
-## Deploy
+## Production deploy
 
-1. **Database:** Supabase Postgres; set `DATABASE_URL`.
-2. **API:** Deploy `backend/` — `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
-3. **Collab:** Deploy `collab/` Node service — `npm start`. Set `JWT_SECRET`, `COLLAB_INTERNAL_SECRET`, `API_URL`.
-4. **Frontend:** Deploy `frontend/` — set `VITE_API_URL` and `VITE_COLLAB_URL` (use `wss://` in production).
+Three services, one Supabase Postgres. Do not commit `.env` files.
+
+| Service | Host | Root directory | Build | Start |
+|---------|------|----------------|-------|-------|
+| Frontend | Vercel | `frontend` | `npm run build` | static `dist` (Vite preset) |
+| API | Render | `backend` | `pip install -r requirements.txt` | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
+| Collab | Render | `collab` | `npm install` | `npm start` |
+
+`frontend/vercel.json` rewrites client routes to `index.html`. Vercel must set `VITE_API_URL` and `VITE_COLLAB_URL` **before** the build; Vite bakes them into the bundle.
+
+### Environment
+
+**Backend (Render)**
+
+| Variable | Purpose |
+|----------|---------|
+| `DATABASE_URL` | Supabase Postgres. Driver is `psycopg2`. Example: `postgresql+psycopg2://postgres:PASSWORD@db.PROJECT.supabase.co:5432/postgres?sslmode=require` |
+| `CORS_ORIGINS` | Exact Vercel origin, e.g. `https://papertrail.vercel.app` (no trailing slash) |
+| `JWT_SECRET` | Same long random string as the collab service |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | Optional. Default 10080 |
+| `COLLAB_INTERNAL_SECRET` | Same secret as collab. Required on `/admin/disconnect` and internal Yjs persist |
+| `COLLAB_ADMIN_URL` | Public collab base URL, e.g. `https://papertrail-collab.onrender.com` (same port as WebSocket; Render terminates TLS) |
+
+**Collab (Render)**
+
+| Variable | Purpose |
+|----------|---------|
+| `PORT` | Set by Render. The process listens on `0.0.0.0:$PORT` for both WebSocket upgrades and HTTP |
+| `API_URL` | Public FastAPI URL, e.g. `https://papertrail-api.onrender.com` |
+| `JWT_SECRET` | Same value as the backend |
+| `COLLAB_INTERNAL_SECRET` | Same value as the backend |
+| `COLLAB_ALLOWED_ORIGINS` | Vercel origin, e.g. `https://papertrail.vercel.app` |
+
+**Frontend (Vercel, build-time)**
+
+| Variable | Purpose |
+|----------|---------|
+| `VITE_API_URL` | Public FastAPI URL, `https://…` |
+| `VITE_COLLAB_URL` | Public collab WebSocket URL, `wss://papertrail-collab.onrender.com` |
+
+### Database
+
+There is no Alembic command. On startup the API runs `create_all` plus additive `ALTER TABLE` for missing columns. Existing rows are not dropped. Point `DATABASE_URL` at the Supabase database before the first boot.
+
+### Collab HTTP
+
+`GET /health` and `POST /admin/disconnect` are served on the same port as the WebSocket. Disconnect requires header `X-Internal-Secret`. There is no separate public admin port. Set `COLLAB_ALLOWED_ORIGINS` so browser WebSocket upgrades from other sites are rejected.
+
+TXT/MD import is parsed in memory and stored as document JSON in Postgres. Nothing is written to the local disk.
 
 ## Docs
 

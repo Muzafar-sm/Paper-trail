@@ -68,7 +68,7 @@ JWT identity is verified on REST and WebSocket. Client-supplied roles are never 
 ## Services to run locally
 
 1. FastAPI `:8000`
-2. Hocuspocus collab WebSocket `:1234` + admin HTTP `:1235` (revoke notify / health)
+2. Hocuspocus collab WebSocket and admin HTTP on the same port (`:1234` locally, Render `$PORT` in production)
 3. Vite frontend `:5173`
 
 Provider is pinned to `@hocuspocus/provider@2.x` to match the Hocuspocus server major.

@@ -11,6 +11,9 @@ frontend/node_modules/
 frontend/dist/
 frontend/.env
 frontend/.env.local
+collab/node_modules/
+collab/.env
+.env
 
 # OS / IDE
 .DS_Store

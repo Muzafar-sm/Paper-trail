@@ -1,4 +1,3 @@
-import http from "node:http";
 import { Server } from "@hocuspocus/server";
 import { Database } from "@hocuspocus/extension-database";
 import jwt from "jsonwebtoken";
@@ -52,22 +51,25 @@ export function disconnectUser(documentId, userId) {
   return n;
 }
 
-const adminPort = config.port + 1; // 1235 by default
+function requestPath(url) {
+  return (url || "/").split("?")[0];
+}
 
-const adminServer = http.createServer(async (req, res) => {
-  const url = req.url || "";
-  if (req.method === "GET" && url.startsWith("/health")) {
+/** @returns {Promise<boolean>} true when this handler owns the response */
+async function handleAdminRequest(req, res) {
+  const path = requestPath(req.url);
+  if (req.method === "GET" && path === "/health") {
     res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ status: "ok", service: "papertrail-collab-admin" }));
-    return;
+    res.end(JSON.stringify({ status: "ok", service: "papertrail-collab" }));
+    return true;
   }
 
-  if (req.method === "POST" && url.startsWith("/admin/disconnect")) {
+  if (req.method === "POST" && path === "/admin/disconnect") {
     const secret = req.headers["x-internal-secret"];
     if (secret !== config.internalSecret) {
       res.writeHead(401, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ detail: "Unauthorized" }));
-      return;
+      return true;
     }
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
@@ -81,17 +83,11 @@ const adminServer = http.createServer(async (req, res) => {
       res.writeHead(400, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ detail: String(err) }));
     }
-    return;
+    return true;
   }
 
-  res.writeHead(404);
-  res.end();
-});
-
-// Bind admin to loopback only — revoke/health must not be reachable on LAN without tunnel.
-adminServer.listen(adminPort, "127.0.0.1", () => {
-  console.info(`Papertrail collab admin on 127.0.0.1:${adminPort}`);
-});
+  return false;
+}
 
 const hocuspocus = Server.configure({
   name: "papertrail-collab",
@@ -99,6 +95,24 @@ const hocuspocus = Server.configure({
   debounce: 3000,
   maxDebounce: 10000,
   quiet: true,
+
+  async onUpgrade({ request, socket }) {
+    const origin = request.headers.origin;
+    if (!origin || config.allowedOrigins.length === 0) return;
+    if (!config.allowedOrigins.includes(origin)) {
+      socket.write("HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n");
+      socket.destroy();
+      throw null;
+    }
+  },
+
+  async onRequest({ request, response }) {
+    const handled = await handleAdminRequest(request, response);
+    if (handled) {
+      // Stop Hocuspocus from writing a second default "OK" response.
+      throw null;
+    }
+  },
 
   async onAuthenticate({ token, documentName, connection }) {
     if (!token) throw new Error("Missing token");

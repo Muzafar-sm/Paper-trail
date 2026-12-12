@@ -18,6 +18,7 @@ export function DocumentPage() {
   const [accessRevoked, setAccessRevoked] = useState(false);
   const [connStatus, setConnStatus] = useState<ConnectionStatus>("Connecting");
   const [editorKey, setEditorKey] = useState(0);
+  const [shareOpen, setShareOpen] = useState(false);
 
   useEffect(() => {
     if (!id || userLoading || !user) return;
@@ -25,6 +26,7 @@ export function DocumentPage() {
     setDoc(null);
     setError(null);
     setAccessRevoked(false);
+    setShareOpen(false);
     void (async () => {
       try {
         const data = await api.getDocument(id);
@@ -41,6 +43,15 @@ export function DocumentPage() {
       cancelled = true;
     };
   }, [id, user, userLoading]);
+
+  useEffect(() => {
+    if (!shareOpen) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setShareOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [shareOpen]);
 
   if (error && !doc) {
     return (
@@ -73,12 +84,13 @@ export function DocumentPage() {
             </span>
             <span>{connStatus}</span>
             {doc.role === "owner" && (
-              <a
-                href="#share-panel"
-                className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white no-underline"
+              <button
+                type="button"
+                className="rounded-md bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white"
+                onClick={() => setShareOpen(true)}
               >
                 Share
-              </a>
+              </button>
             )}
             {doc.role === "owner" && (
               <button
@@ -142,11 +154,6 @@ export function DocumentPage() {
       </div>
 
       <div className="space-y-4">
-        {doc.role === "owner" && (
-          <div id="share-panel">
-            <SharePanel documentId={doc.id} ownerId={doc.owner_id} />
-          </div>
-        )}
         <VersionHistory
           documentId={doc.id}
           isOwner={doc.role === "owner"}
@@ -156,6 +163,26 @@ export function DocumentPage() {
           }}
         />
       </div>
+      {shareOpen && doc.role === "owner" && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 p-4 pt-[12vh]"
+          onClick={() => setShareOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="share-dialog-title"
+            className="w-full max-w-md"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <SharePanel
+              documentId={doc.id}
+              ownerId={doc.owner_id}
+              onClose={() => setShareOpen(false)}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

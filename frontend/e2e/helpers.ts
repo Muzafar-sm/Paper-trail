@@ -5,7 +5,7 @@ export const BOB_ID = "22222222-2222-2222-2222-222222222222";
 export const CAROL_ID = "33333333-3333-3333-3333-333333333333";
 export const API_URL = process.env.VITE_API_URL || "http://127.0.0.1:8000";
 export const COLLAB_WS = process.env.VITE_COLLAB_URL || "ws://127.0.0.1:1234";
-export const COLLAB_ADMIN = process.env.COLLAB_ADMIN_URL || "http://127.0.0.1:1235";
+export const COLLAB_ADMIN = process.env.COLLAB_ADMIN_URL || "http://127.0.0.1:1234";
 
 /** Ensure seeded Alice/Bob/Carol shares exist (idempotent). */
 export async function ensureDemoShares(request: APIRequestContext) {
