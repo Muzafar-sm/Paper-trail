@@ -194,26 +194,50 @@ const hocuspocus = Server.configure({
   ],
 });
 
+
 setInterval(async () => {
   for (const [documentId, map] of connectionsByDoc.entries()) {
     for (const [socketId, entry] of [...map.entries()]) {
       const ctx = entry.context || {};
       if (!ctx.token) continue;
+
       try {
         const auth = await authorizeDocument(ctx.token, documentId);
+
         ctx.role = auth.role;
         ctx.canEdit = auth.can_edit;
         entry.connection.readOnly = !auth.can_edit;
-      } catch {
-        try {
-          entry.connection.close({ code: 4403, reason: "access_revoked" });
-        } catch {
-          /* ignore */
+      } catch (err) {
+        const status = err?.status;
+
+        console.error(
+          JSON.stringify({
+            event: "authorization_revalidation_failed",
+            documentId,
+            userId: ctx.userId,
+            status: status ?? null,
+            error: err?.message ?? String(err),
+          }),
+        );
+
+        if (status === 401 || status === 403) {
+          try {
+            entry.connection.close({
+              code: 4403,
+              reason: "access_revoked",
+            });
+          } catch {
+            /* ignore */
+          }
+
+          map.delete(socketId);
         }
-        map.delete(socketId);
       }
     }
-    if (map.size === 0) connectionsByDoc.delete(documentId);
+
+    if (map.size === 0) {
+      connectionsByDoc.delete(documentId);
+    }
   }
 }, config.revalidateMs).unref?.();
 

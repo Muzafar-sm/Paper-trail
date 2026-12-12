@@ -80,11 +80,28 @@ export function CollaborationEditor({
     const onClose = (event: { event?: CloseEvent }) => {
       const reason = String(event?.event?.reason || "");
       const code = event?.event?.code;
-      if (reason.includes("access_revoked") || code === 4403 || code === 1008) {
+    
+      console.error("[Collaboration] WebSocket closed:", {
+        code,
+        reason,
+        documentId,
+        userId,
+      });
+    
+      if (
+        reason.toLowerCase().includes("access_revoked") ||
+        reason.toLowerCase().includes("access revoked") ||
+        code === 4403
+      ) {
         markRevoked();
       }
     };
-    const onAuthFailed = () => markRevoked();
+    
+    const onAuthFailed = (event: unknown) => {
+      console.error("[Collaboration] Authentication failed:", event);
+    
+      applyStatus("disconnected");
+    };
     const onOffline = () => applyStatus("disconnected");
     const onAwareness = () => {
       const states = provider.awareness?.getStates() || new Map();
