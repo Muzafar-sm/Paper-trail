@@ -110,6 +110,8 @@ Three services, one Supabase Postgres. Do not commit `.env` files.
 |---------|------|----------------|-------|-------|
 | Frontend | Vercel | `frontend` | `npm run build` | static `dist` (Vite preset) |
 | API | Render | `backend` | `pip install -r requirements.txt` | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
+
+`backend/runtime.txt` pins the API to Python 3.11.11. Render's root directory must be `backend` so it reads that file.
 | Collab | Render | `collab` | `npm install` | `npm start` |
 
 `frontend/vercel.json` rewrites client routes to `index.html`. Vercel must set `VITE_API_URL` and `VITE_COLLAB_URL` **before** the build; Vite bakes them into the bundle.
