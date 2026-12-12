@@ -1,6 +1,5 @@
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import Underline from "@tiptap/extension-underline";
 import Collaboration from "@tiptap/extension-collaboration";
 import CollaborationCaret from "@tiptap/extension-collaboration-caret";
 import { HocuspocusProvider } from "@hocuspocus/provider";
@@ -176,7 +175,6 @@ function CollaborativeEditorSurface({
           undoRedo: false,
           heading: { levels: [1, 2, 3] },
         }),
-        Underline,
         Collaboration.configure({ document: ydoc }),
         CollaborationCaret.configure({
           provider,
