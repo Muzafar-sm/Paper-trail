@@ -1,0 +1,23 @@
+{
+  "name": "papertrail-collab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@hocuspocus/extension-database": "^2.15.2",
+    "@hocuspocus/server": "^2.15.2",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-underline": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "dotenv": "^16.4.7",
+    "jsonwebtoken": "^9.0.2",
+    "y-prosemirror": "^1.2.15",
+    "yjs": "^13.6.24"
+  }
+}

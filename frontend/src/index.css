@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1c1917;
+  --muted: #78716c;
+  --paper: #faf7f2;
+  --paper-2: #f3eee6;
+  --line: #e7e0d5;
+  --accent: #0f766e;
+  --accent-soft: #ccfbf1;
+  --toolbar-active: #e0e7ff;
+  --warn: #b45309;
+  --danger: #b91c1c;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, #d9f3ee 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, #f5e6d3 0%, transparent 50%),
+    var(--paper);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.ProseMirror {
+  outline: none;
+  min-height: 320px;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.ProseMirror p {
+  margin: 0.6em 0;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3 {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  line-height: 1.25;
+  margin: 1.1em 0 0.4em;
+}
+
+.ProseMirror h1 {
+  font-size: 1.9rem;
+}
+
+.ProseMirror h2 {
+  font-size: 1.45rem;
+}
+
+.ProseMirror h3 {
+  font-size: 1.2rem;
+}
+
+/* Restore list styles removed by Tailwind Preflight */
+.ProseMirror ul {
+  list-style-type: disc;
+  list-style-position: outside;
+  padding-left: 1.5rem;
+  margin: 0.75em 0;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+  padding-left: 1.5rem;
+  margin: 0.75em 0;
+}
+
+.ProseMirror li {
+  display: list-item;
+  margin: 0.2em 0;
+}
+
+.ProseMirror li p {
+  margin: 0.15em 0;
+}
+
+.ProseMirror ul ul {
+  list-style-type: circle;
+}
+
+.ProseMirror ul ul ul {
+  list-style-type: square;
+}
+
+.ProseMirror:focus-visible {
+  outline: none;
+}
+
+.editor-toolbar {
+  row-gap: 0.35rem;
+}
+
+@media (max-width: 640px) {
+  .toolbar-btn {
+    font-size: 0.7rem;
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+}
+
+/* Collaboration carets */
+.collaboration-carets__caret {
+  border-left: 1px solid;
+  border-right: 1px solid;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-carets__label {
+  border-radius: 3px 3px 3px 0;
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  left: -1px;
+  line-height: normal;
+  padding: 0.1rem 0.3rem;
+  position: absolute;
+  top: -1.4em;
+  user-select: none;
+  white-space: nowrap;
+}
